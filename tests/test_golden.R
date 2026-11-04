@@ -29,4 +29,12 @@ stopifnot(abs(vals["Health: Premature Death"] - gold$premature_death) < tol)
 stopifnot(abs(vals["Costs: Investment (PVC)"] - gold$investment_costs) < tol)
 stopifnot(abs(vals["Costs: Operating (PVC)"] - gold$operating_costs) < tol)
 
+# Verify 3-way decomposition: rerouted trips increase Journey Ambience (Rule of a Half)
+# without inflating Health: Premature Death or Economy: Congestion
+res_rerouted <- amat_run(cycle_trips_rerouted = 100)
+vals_r <- setNames(res_rerouted$results$Value, res_rerouted$results$Category)
+stopifnot(vals_r["Journey Ambience"] > vals["Journey Ambience"])
+stopifnot(abs(vals_r["Health: Premature Death"] - vals["Health: Premature Death"]) < tol)
+stopifnot(abs(vals_r["Economy: Congestion"] - vals["Economy: Congestion"]) < tol)
+
 cat("All golden benchmark tests passed successfully!\n")

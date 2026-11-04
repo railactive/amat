@@ -1,12 +1,14 @@
 amat_run <- function(
   cycle_trips_without = 200,
   cycle_trips_with = 260,
+  cycle_trips_rerouted = 0,
   cycle_trip_km = 5.71,
   cycle_prop_on_scheme = 0.2066,
   cycle_current_infra = "No provision",
   cycle_proposed_infra = "Off-road segregated cycle track",
   walk_trips_without = 0,
   walk_trips_with = 0,
+  walk_trips_rerouted = 0,
   walk_trip_km = 1.18,
   walk_prop_on_scheme = 1.0,
   walk_current_infra = character(0),
@@ -90,12 +92,12 @@ amat_run <- function(
   } else 0
   c_time_scheme <- 60 * (cycle_trip_km * cycle_prop_on_scheme) / cycle_speed_kmh
   c_amb_per_user <- (c_rate_diff / 100) * (c_time_scheme * annual_days)
-  c_annual_amb <- cycle_trips_without * c_amb_per_user + (c_new_trips * c_amb_per_user) / 2
+  c_annual_amb <- (cycle_trips_without + 0.5 * cycle_trips_rerouted + 0.5 * c_new_trips) * c_amb_per_user
 
   w_rate_diff <- sum(walk_ambience_rates[walk_proposed_infra], na.rm = TRUE) - sum(walk_ambience_rates[walk_current_infra], na.rm = TRUE)
   w_time_scheme <- 60 * (walk_trip_km * walk_prop_on_scheme) / walk_speed_kmh
   w_amb_per_user <- (w_rate_diff / 100) * (w_time_scheme * annual_days)
-  w_annual_amb <- walk_trips_without * w_amb_per_user + (w_new_trips * w_amb_per_user) / 2
+  w_annual_amb <- (walk_trips_without + 0.5 * walk_trips_rerouted + 0.5 * w_new_trips) * w_amb_per_user
 
   tot_annual_amb <- c_annual_amb + w_annual_amb
   ambience_pv <- sum((tot_annual_amb / 1000) * disc_nonhealth * in_appraisal * growth_mult * real_gdp_mult)

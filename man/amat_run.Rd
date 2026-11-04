@@ -31,12 +31,16 @@ amat_run(
   prop_employed = 0.564,
   return_prop = 0.9,
   cycle_speed_kmh = 15,
-  walk_speed_kmh = 5
+  walk_speed_kmh = 5,
+  cycle_trips_rerouted = 0,
+  walk_trips_rerouted = 0
 )
 }
 \arguments{
 \item{cycle_trips_without}{Number of daily cycling trips without scheme.}
-\item{cycle_trips_with}{Number of daily cycling trips with scheme.}
+\item{cycle_trips_with}{Number of daily cycling trips with scheme (without + newly induced + mode-shifted; excludes pure route reassignment).}
+\item{cycle_trips_rerouted}{Number of daily cycling trips reassigned onto the scheme from parallel routes (receives 0.5x Rule-of-a-Half Journey Ambience only; zero physical activity or car-diversion credit).}
+\item{walk_trips_rerouted}{Number of daily walking trips reassigned onto the scheme from parallel routes (receives 0.5x Rule-of-a-Half Journey Ambience only).}
 \item{cycle_trip_km}{Average cycling trip length in kilometres.}
 \item{cycle_prop_on_scheme}{Proportion of cycling trip using the scheme.}
 \item{cycle_current_infra}{Current cycling infrastructure provision.}
