@@ -5,12 +5,14 @@
 amat_run(
   cycle_trips_without = 200,
   cycle_trips_with = 260,
+  cycle_trips_rerouted = 0,
   cycle_trip_km = 5.71,
   cycle_prop_on_scheme = 0.2066,
   cycle_current_infra = "No provision",
   cycle_proposed_infra = "Off-road segregated cycle track",
   walk_trips_without = 0,
   walk_trips_with = 0,
+  walk_trips_rerouted = 0,
   walk_trip_km = 1.18,
   walk_prop_on_scheme = 1.0,
   walk_current_infra = character(0),
@@ -32,8 +34,9 @@ amat_run(
   return_prop = 0.9,
   cycle_speed_kmh = 15,
   walk_speed_kmh = 5,
-  cycle_trips_rerouted = 0,
-  walk_trips_rerouted = 0
+  walk_car_divert = NULL,
+  walk_taxi_divert = NULL,
+  ramp_profile = NULL
 )
 }
 \arguments{
@@ -68,6 +71,9 @@ amat_run(
 \item{return_prop}{Proportion of return trips.}
 \item{cycle_speed_kmh}{Average cycling speed in km/h.}
 \item{walk_speed_kmh}{Average walking speed in km/h.}
+\item{walk_car_divert}{Optional proportion of walking trips diverted from private car (defaults to \code{car_divert} when \code{NULL}).}
+\item{walk_taxi_divert}{Optional proportion of walking trips diverted from taxi/other (defaults to \code{taxi_divert} when \code{NULL}).}
+\item{ramp_profile}{Optional finite numeric vector of length \code{appraisal_period} with values in \code{[0, 1]} scaling new active-travel trips in each appraisal year while leaving baseline and rerouted trips un-ramped.}
 }
 \value{
 A list containing:
